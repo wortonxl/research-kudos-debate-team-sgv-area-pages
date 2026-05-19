@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Kudos Debate Team in the San Gabriel Valley — Synthesized Research</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #121826;
+      --muted: #5b6475;
+      --border: rgba(18, 24, 38, 0.12);
+      --accent: #335cff;
+      --accent-2: #0f766e;
+      --danger: #b42318;
+      --shadow: 0 10px 30px rgba(18, 24, 38, 0.08);
+      --radius: 18px;
+      --maxw: 1120px;
+      --line: 1.65;
+      --sidebar-width: 260px;
+    }
+
+* { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: var(--line);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .toc-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin-bottom: 8px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-2);
+    }
+
+    .toc-link.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Color-coded TOC items — 10 color slots (rotate for >10 items) */
+    .toc-item:nth-child(1) .toc-link { border-left: 4px solid #2d6a4f; background: rgba(184, 224, 208, 0.3); }
+    .toc-item:nth-child(2) .toc-link { border-left: 4px solid #1d3557; background: rgba(197, 213, 216, 0.3); }
+    .toc-item:nth-child(3) .toc-link { border-left: 4px solid #457b9d; background: rgba(200, 223, 240, 0.3); }
+    .toc-item:nth-child(4) .toc-link { border-left: 4px solid #4a4e69; background: rgba(192, 201, 208, 0.3); }
+    .toc-item:nth-child(5) .toc-link { border-left: 4px solid #9d4edd; background: rgba(237, 213, 206, 0.3); }
+    .toc-item:nth-child(6) .toc-link { border-left: 4px solid #6c757d; background: rgba(197, 200, 202, 0.3); }
+    .toc-item:nth-child(7) .toc-link { border-left: 4px solid #40916c; background: rgba(192, 230, 208, 0.3); }
+    .toc-item:nth-child(8) .toc-link { border-left: 4px solid #7b2cbf; background: rgba(224, 208, 232, 0.3); }
+    .toc-item:nth-child(9) .toc-link { border-left: 4px solid #d4a373; background: rgba(240, 224, 192, 0.3); }
+    .toc-item:nth-child(10) .toc-link { border-left: 4px solid #5c677d; background: rgba(200, 213, 229, 0.3); }
+
+    .toc-item:nth-child(1) .toc-link.active { background: #b8e0d0; }
+    .toc-item:nth-child(2) .toc-link.active { background: #c5d5d8; }
+    .toc-item:nth-child(3) .toc-link.active { background: #c8dff0; }
+    .toc-item:nth-child(4) .toc-link.active { background: #c0c9d0; }
+    .toc-item:nth-child(5) .toc-link.active { background: #edd5ce; }
+    .toc-item:nth-child(6) .toc-link.active { background: #c5c8ca; }
+    .toc-item:nth-child(7) .toc-link.active { background: #c0e6d0; }
+    .toc-item:nth-child(8) .toc-link.active { background: #e0d0e8; }
+    .toc-item:nth-child(9) .toc-link.active { background: #f0e0c0; }
+    .toc-item:nth-child(10) .toc-link.active { background: #c8d5e5; }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 16px;
+      margin: 4px 0 0;
+    }
+
+    .toc-subitem {
+      margin-bottom: 4px;
+    }
+
+    .toc-sublink {
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      color: var(--muted);
+    }
+
+    .toc-sublink:hover {
+      background: var(--surface-2);
+    }
+
+    .toc-sublink.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      max-width: calc(100% - var(--sidebar-width));
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    .hero { padding: 34px 0 18px; }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+    }
+
+    .lede {
+      max-width: 70ch;
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 16px;
+      }
+
+      .main-content {
+        max-width: 100%;
+        padding: 16px;
+      }
+
+      .toc-title {
+        display: none;
+      }
+
+      .toc-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .toc-item {
+        flex: 1 1 auto;
+      }
+
+      .toc-link {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .toc-sublist {
+        display: none;
+      }
+
+      .grid.cols-2,
+      .grid.cols-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .card.alt { background: var(--surface-2); }
+
+    .section { margin: 30px 0; padding: 24px; border-radius: var(--radius); }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Claim color blocks — 10 slots (rotate for >10 claims) */
+    #claim-1 { background: #b8e0d0; border-left: 4px solid #2d6a4f; }
+    #claim-1 .source-card { background: #d9eae0; border-left: 4px solid #2d6a4f; }
+
+    #claim-2 { background: #c5d5d8; border-left: 4px solid #1d3557; }
+    #claim-2 .source-card { background: #dde6e7; border-left: 4px solid #1d3557; }
+
+    #claim-3 { background: #c8dff0; border-left: 4px solid #457b9d; }
+    #claim-3 .source-card { background: #e4eff7; border-left: 4px solid #457b9d; }
+
+    #claim-4 { background: #c0c9d0; border-left: 4px solid #4a4e69; }
+    #claim-4 .source-card { background: #d7dfe4; border-left: 4px solid #4a4e69; }
+
+    #claim-5 { background: #edd5ce; border-left: 4px solid #9d4edd; }
+    #claim-5 .source-card { background: #f6e9e5; border-left: 4px solid #9d4edd; }
+
+    #claim-6 { background: #c5c8ca; border-left: 4px solid #6c757d; }
+    #claim-6 .source-card { background: #dde0e2; border-left: 4px solid #6c757d; }
+
+    #claim-7 { background: #c0e6d0; border-left: 4px solid #40916c; }
+    #claim-7 .source-card { background: #e1f4e8; border-left: 4px solid #40916c; }
+
+    #claim-8 { background: #e0d0e8; border-left: 4px solid #7b2cbf; }
+    #claim-8 .source-card { background: #f0e6f5; border-left: 4px solid #7b2cbf; }
+
+    #claim-9 { background: #f0e0c0; border-left: 4px solid #d4a373; }
+    #claim-9 .source-card { background: #fff2d9; border-left: 4px solid #d4a373; }
+
+    #claim-10 { background: #c8d5e5; border-left: 4px solid #5c677d; }
+    #claim-10 .source-card { background: #e8f0f7; border-left: 4px solid #5c677d; }
+
+    .source-card {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .section h3 {
+      margin: 20px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .source-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .source-card[data-source="rand"] { border-left: 4px solid #335cff; }
+    .source-card[data-source="brookings"] { border-left: 4px solid #0f766e; }
+    .source-card[data-source="csis"] { border-left: 4px solid #8a2be2; }
+    .source-card[data-source="cfr"] { border-left: 4px solid #ff7f00; }
+    .source-card[data-source="foreign-affairs"] { border-left: 4px solid #ff0000; }
+    .source-card[data-source="nyt"] { border-left: 4px solid #ffd700; }
+    .source-card[data-source="washington-post"] { border-left: 4px solid #008080; }
+    .source-card[data-source="ifri"] { border-left: 4px solid #ff69b4; }
+
+    .source-card blockquote {
+      margin: 0;
+      padding: 0;
+    }
+
+    .source-card p {
+      margin: 8px 0;
+    }
+
+    .source-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .source-url {
+      word-break: break-all;
+    }
+
+    .source-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .source-quote {
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat strong { font-size: 1.8rem; letter-spacing: -0.03em; }
+    .stat span { color: var(--muted); }
+
+    ul.clean { margin: 0; padding-left: 18px; }
+    ul.clean li { margin: 10px 0; }
+
+    .callout {
+      border-left: 4px solid var(--accent-2);
+      padding: 16px 18px;
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--surface));
+      border-radius: 14px;
+    }
+
+    .danger {
+      border-left-color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+    }
+
+    .footer {
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar">
+      <h3 class="toc-title">Table of Contents</h3>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#corroborated-findings" class="toc-link">Corroborated Findings (both sources agree)</a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem"><a href="#identity--program" class="toc-sublink">Identity & Program</a></li>
+            <li class="toc-subitem"><a href="#achievements" class="toc-sublink">Achievements</a></li>
+            <li class="toc-subitem"><a href="#types-of-debate" class="toc-sublink">Types of Debate</a></li>
+            <li class="toc-subitem"><a href="#competitive-context" class="toc-sublink">Competitive Context</a></li>
+            <li class="toc-subitem"><a href="#gaps-acknowledged-by-both-sources" class="toc-sublink">Gaps Acknowledged by Both Sources</a></li>
+          </ul>
+        </li>
+        <li class="toc-item"><a href="#additional-from-grok-search" class="toc-link">Additional from Grok Search</a>
+          <ul class="toc-sublist">
+            <li class="toc-subitem"><a href="#program-structure--courses" class="toc-sublink">Program Structure & Courses</a></li>
+            <li class="toc-subitem"><a href="#specific-recent-achievements-20242025" class="toc-sublink">Specific Recent Achievements (2024–2025)</a></li>
+            <li class="toc-subitem"><a href="#location--contact" class="toc-sublink">Location & Contact</a></li>
+            <li class="toc-subitem"><a href="#philosophy" class="toc-sublink">Philosophy</a></li>
+            <li class="toc-subitem"><a href="#broader-sgv-debate-landscape" class="toc-sublink">Broader SGV Debate Landscape</a></li>
+          </ul>
+        </li>
+        <li class="toc-item"><a href="#additional-from-perplexity" class="toc-link">Additional from Perplexity</a></li>
+        <li class="toc-item"><a href="#contradictions--discrepancies" class="toc-link">Contradictions / Discrepancies</a></li>
+        <li class="toc-item"><a href="#sources" class="toc-link">SOURCES</a></li>
+        <li class="toc-item"><a href="#confidence-high" class="toc-link">CONFIDENCE: High</a></li>
+        <li class="toc-item"><a href="#gaps" class="toc-link">GAPS</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="wrap">
+        <section class="hero">
+          <div class="eyebrow">Research Summary</div>
+          <h1>Kudos Debate Team in the San Gabriel Valley — Synthesized Research</h1>
+          <p class="lede">A synthesized research report on the Kudos College of Youth Leadership debate program in the San Gabriel Valley, focusing on its history, achievements, and competitive context.</p>
+
+          <div class="grid cols-3 section">
+            <div class="card stat">
+              <strong>11</strong>
+              <span>Key Findings</span>
+            </div>
+            <div class="card stat">
+              <strong>2</strong>
+              <span>Input Files</span>
+            </div>
+            <div class="card stat">
+              <strong>2</strong>
+              <span>Sources</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="corroborated-findings" class="section">
+          <h2>Corroborated Findings (both sources agree)</h2>
+          
+          <section id="identity--program" class="section">
+            <h3>Identity & Program</h3>
+            <ul>
+              <li><strong>Kudos College of Youth Leadership</strong> (Kudos Education) is a youth speech and debate program serving the San Gabriel Valley, primarily based in San Marino.</li>
+              <li>The program has <strong>15+ years of expertise</strong> (Grok: "16–17 years as of 2026"; Perplexity: "15 years of expertise"). Both agree on roughly mid-to-late 2000s founding.</li>
+              <li>Founded by <strong>Laura Lin</strong> (Grok names her; Perplexity does not contradict).</li>
+              <li>Focus: competitive forensics, public speaking, critical thinking, leadership development, and related skills for elementary through middle school students.</li>
+              <li>Website: kudoseducation.com. (Sources: grok + perplexity)</li>
+            </ul>
+          </section>
+          
+          <section id="achievements" class="section">
+            <h3>Achievements</h3>
+            <ul>
+              <li><strong>Multiple national champion titles</strong> — both sources confirm this.</li>
+              <li><strong>"Overall School of Excellence" awards</strong> — multiple, confirmed by both sources.</li>
+              <li><strong>Hundreds of regional tournament awards</strong> (Perplexity) / consistent success in Southern California middle school league tournaments (Grok) — both agree on strong regional performance.</li>
+              <li>Specific result: <strong>Victor Li and Jerry Wang</strong> won Public Forum Debate at a Southern California middle school league tournament. (Sources: grok + perplexity)</li>
+            </ul>
+          </section>
+          
+          <section id="types-of-debate" class="section">
+            <h3>Types of Debate</h3>
+            <ul>
+              <li><strong>Public Forum (PF) Debate</strong> confirmed by both sources.</li>
+              <li>Both sources indicate a broader "speech and debate" program suggesting additional formats beyond PF. (Sources: grok + perplexity)</li>
+            </ul>
+          </section>
+          
+          <section id="competitive-context" class="section">
+            <h3>Competitive Context</h3>
+            <ul>
+              <li>Kudos competes in the Southern California middle school league / SCJFL (Southern California Junior Forensics League) ecosystem.</li>
+              <li>The program serves as a training ground and pipeline for competitive debate in the SGV region.</li>
+              <li>(Sources: grok + perplexity)</li>
+            </ul>
+          </section>
+          
+          <section id="gaps-acknowledged-by-both-sources" class="section">
+            <h3>Gaps Acknowledged by Both Sources</h3>
+            <ul>
+              <li>Neither source provides a named coaching staff roster.</li>
+              <li>Neither source provides a comprehensive list of notable alumni beyond recent student competitors (Victor Li, Jerry Wang).</li>
+              <li>(Sources: grok + perplexity)</li>
+            </ul>
+          </section>
+        </section>
+
+        <section id="additional-from-grok-search" class="section">
+          <h2>Additional from Grok Search</h2>
+          
+          <section id="program-structure--courses" class="section">
+            <h3>Program Structure & Courses</h3>
+            <ul>
+              <li><strong>Survey Level I & II</strong> (grades 3–8, offered in San Marino and Walnut): Introduction to 10+ speech and debate events including interpretation, impromptu, Congressional Debate, Public Forum, and no-prep events (SPAR, Extemporaneous Speaking). Students participate in classroom competitions, judge rounds, and end-of-year external tournaments.</li>
+              <li><strong>Younger grades</strong>: Storytelling (grades 1–2), drama, persuasive writing, critical thinking, and performance classes (e.g., TV News Anchor, Magic & Stage Showmanship).</li>
+              <li><strong>Summer camps</strong>: Weekday and weekend options for grades 1–9 focused on speech, debate, and storytelling.</li>
+              <li><strong>Competitive team prep</strong>: Training in Public Forum, Congress, Lincoln-Douglas (LD), and various speech categories.</li>
+            </ul>
+          </section>
+          
+          <section id="specific-recent-achievements-20242025" class="section">
+            <h3>Specific Recent Achievements (2024–2025)</h3>
+            <ul>
+              <li><strong>February 1, 2025</strong>: PF and Congress teams earned many trophies at the SCJFL Debate Tournament held online.</li>
+              <li><strong>February 8–10, 2025</strong>: Advanced to finals ("broke") at the 39th Stanford Invitational.</li>
+              <li><strong>December 2024</strong>: LD team earned Top 10 Speaker honors at the Marlborough Tournament; elementary teams achieved sweepstakes and top placements at SCJFL events.</li>
+            </ul>
+          </section>
+          
+          <section id="location--contact" class="section">
+            <h3>Location & Contact</h3>
+            <ul>
+              <li><strong>Primary location</strong>: Near 2118 Huntington Drive, San Marino, CA 91108.</li>
+              <li><strong>Secondary location</strong>: Classes also offered in Walnut.</li>
+              <li><strong>Phone</strong>: (626) 286-6889.</li>
+              <li><strong>Fall 2026 courses available</strong>.</li>
+            </ul>
+          </section>
+          
+          <section id="philosophy" class="section">
+            <h3>Philosophy</h3>
+            <ul>
+              <li>Founded to address the gap between strong academics and real-world confidence, college applications, and leadership skills.</li>
+              <li>Three core areas: communication/performance skills, critical thinking, and civic engagement (law, government, citizenship).</li>
+              <li>Speech and debate highlighted as among the most valuable extracurriculars for college admissions — research, argumentation, organization, confidence, ethical reasoning.</li>
+            </ul>
+          </section>
+          
+          <section id="broader-sgv-debate-landscape" class="section">
+            <h3>Broader SGV Debate Landscape</h3>
+            <p>Noted by Grok as context (not strictly Kudos):</p>
+            <ul>
+              <li><strong>Gabrielino High School</strong> (San Gabriel): One of Southern California's most dominant programs — 25+ consecutive years of nationals qualification, multiple national champions, top 20 nationally, success with diverse (immigrant, AAPI) students.</li>
+              <li>Other programs: San Marino High School, Roosevelt Elementary (San Gabriel), Nova 42 (Pasadena).</li>
+              <li>Leagues: Southern California Debate League, SCJFL.</li>
+            </ul>
+          </section>
+        </section>
+
+        <section id="additional-from-perplexity" class="section">
+          <h2>Additional from Perplexity</h2>
+          <p><strong>Broad Context & Sources</strong></p>
+          <ul>
+            <li>Perplexity cited additional context sources beyond Kudos itself: Lewis & Clark College debate history page, Roosevelt Elementary (San Gabriel) speech and debate page, NCFCA club directory, NSDA nationals history page, and San Gabriel city history page — indicating a wider-net search approach but yielding less Kudos-specific granular detail.</li>
+            <li>Emphasis on Kudos as "part of a broader network of regional youth debate activity in Southern California."</li>
+          </ul>
+        </section>
+
+        <section id="contradictions--discrepancies" class="section">
+          <h2>Contradictions / Discrepancies</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Detail</th>
+                <th>Grok</th>
+                <th>Perplexity</th>
+                <th>Resolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Program age</td>
+                <td>"16–17 years as of 2026" (founded ~2009–2010)</td>
+                <td>"15 years of expertise"</td>
+                <td>Minor variance in counting — consistent with a founding in the late 2000s. Not a material contradiction.</td>
+              </tr>
+              <tr>
+                <td>Founder</td>
+                <td>Name: Laura Lin</td>
+                <td>Not mentioned</td>
+                <td>No contradiction — Perplexity simply didn't surface the name. Grok is more detailed.</td>
+              </tr>
+              <tr>
+                <td>Location emphasis</td>
+                <td>San Marino (primary), Walnut (secondary)</td>
+                <td>San Gabriel</td>
+                <td>Perplexity says "serving... including San Gabriel" which is in the broader SGV area. Kudos is physically in San Marino; Perplexity may be describing its service area loosely. Not contradictory.</td>
+              </tr>
+              <tr>
+                <td>Events offered</td>
+                <td>PF, Congress, LD, SPAR, Extemp, Interp, Impromptu (detailed list)</td>
+                <td>Confirms PF; "broader program branding suggests additional forensics activities"</td>
+                <td>No contradiction — Grok is far more detailed; Perplexity didn't surface the full event list but acknowledged more exist.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="sources" class="section">
+          <h2>SOURCES</h2>
+          
+          <h3>From Grok Search:</h3>
+          <ul>
+            <li><a href="https://www.kudoseducation.com/">https://www.kudoseducation.com/</a></li>
+            <li><a href="https://www.kudoseducation.com/about-us">https://www.kudoseducation.com/about-us</a></li>
+            <li><a href="https://www.kudoseducation.com/courses">https://www.kudoseducation.com/courses</a></li>
+            <li><a href="https://www.kudoseducation.com/blog">https://www.kudoseducation.com/blog</a></li>
+            <li><a href="https://www.kudoseducation.com/post/record-turnout-at-southern-california-middle-school-league-tournament-kudos-debaters-crowned-champ">https://www.kudoseducation.com/post/record-turnout-at-southern-california-middle-school-league-tournament-kudos-debaters-crowned-champ</a></li>
+            <li><a href="https://www.yelp.com/biz/kudos-education-san-marino">https://www.yelp.com/biz/kudos-education-san-marino</a></li>
+            <li><a href="https://www.latimes.com/california/story/2022-06-24/san-gabriel-debate">https://www.latimes.com/california/story/2022-06-24/san-gabriel-debate</a></li>
+            <li><a href="https://www.yelp.com/search?find_desc=Speech+And+Debate&amp;find_loc=San+Gabriel%2C+CA">https://www.yelp.com/search?find_desc=Speech+And+Debate&amp;find_loc=San+Gabriel%2C+CA</a></li>
+          </ul>
+          
+          <h3>From Perplexity:</h3>
+          <ul>
+            <li><a href="https://www.kudoseducation.com/post/record-turnout-at-southern-california-middle-school-league-tournament-kudos-debaters-crowned-champ">https://www.kudoseducation.com/post/record-turnout-at-southern-california-middle-school-league-tournament-kudos-debaters-crowned-champ</a></li>
+            <li><a href="https://college.lclark.edu/departments/rhetoric_and_media/department/opportunities/speech-and-debate/history/">https://college.lclark.edu/departments/rhetoric_and_media/department/opportunities/speech-and-debate/history/</a></li>
+            <li><a href="https://roosevelt.sgusd.k12.ca.us/apps/pages/SpeechandDebateTeam">https://roosevelt.sgusd.k12.ca.us/apps/pages/SpeechandDebateTeam</a></li>
+            <li><a href="https://www.kudoseducation.com">https://www.kudoseducation.com</a></li>
+            <li><a href="https://ncfca.org/learn/clubs">https://ncfca.org/learn/clubs</a></li>
+            <li><a href="https://www.speechanddebate.org/nationals-history/">https://www.speechanddebate.org/nationals-history/</a></li>
+            <li><a href="https://www.sangabrielcity.com/694/History">https://www.sangabrielcity.com/694/History</a></li>
+          </ul>
+        </section>
+
+        <section id="confidence-high" class="section">
+          <h2>CONFIDENCE: High</h2>
+          <p>Both sources are closely aligned on Kudos's identity, achievements, competitive context, and role in the SGV debate community. Grok provides significantly greater detail — program structure, course offerings, specific recent tournament results, founder name, location/contact info, and broader SGV debate landscape. Perplexity confirms the core facts but is thinner on specifics. No material contradictions. The minor variance in program age ("15" vs. "16–17 years") is a rounding/counting difference, not a factual dispute.</p>
+        </section>
+
+        <section id="gaps" class="section">
+          <h2>GAPS</h2>
+          <ul>
+            <li><strong>Coaching staff</strong>: Neither source provides names of current or past coaches beyond founder Laura Lin.</li>
+            <li><strong>Notable alumni</strong>: No comprehensive list — only current/recent competitors Victor Li and Jerry Wang are named. No data on alumni who went on to college debate, law, politics, or other fields.</li>
+            <li><strong>High school program</strong>: Kudos is described as elementary through middle school — unclear if there is a high school component or if students feed into specific high school programs (Gabrielino, San Marino High, etc.).</li>
+            <li><strong>Taiwanese/Chinese community context</strong>: Kudos serves the SGV's predominantly Chinese-American population, but neither source discusses how language, culture, or immigrant family dynamics shape the program's appeal or approach.</li>
+            <li><strong>Financials</strong>: No pricing information, scholarship availability, or discussion of accessibility for lower-income families.</li>
+            <li><strong>Walnut campus</strong>: Mentioned by Grok but no details on what's offered there vs. San Marino.</li>
+            <li><strong>Coach biographies</strong>: Laura Lin is named as founder but no background (education, debate experience, teaching philosophy) is provided.</li>
+            <li><strong>Historical results archive</strong>: Only recent (2024–2025) and one older tournament result are cited. No decade-plus competitive record is compiled.</li>
+            <li><strong>Comparison with competing programs</strong>: Gabrielino High School is mentioned as context but there's no direct comparison of Kudos with other private debate academies in the SGV (e.g., NOVA 42, Capitol Debate, ModernBrain, or others).</li>
+            <li><strong>Post-COVID adaptation</strong>: No mention of how the program handled the pandemic (online debate, hybrid models, etc.), despite the 2025 SCJFL tournament being held online.</li>
+          </ul>
+        </section>
+
+        <footer class="footer">
+          <p>Research Report: Kudos Debate Team in the San Gabriel Valley — Synthesized Research</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('.section');
+      const tocLinks = document.querySelectorAll('.toc-link, .toc-sublink');
+
+      function updateActiveLink() {
+        let current = '';
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          if (pageYOffset >= sectionTop - 100) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        tocLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveLink);
+      updateActiveLink();
+    });
+  </script>
+</body>
+</html>
